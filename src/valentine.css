@@ -1,0 +1,170 @@
+/* src/valentine.css
+   Fullscreen layout, hearts animation (solid deep maroon #8A061C),
+   centered white card, celebration animation.
+*/
+
+:root{
+  --bg: #f59f9f;
+  --deep: #8A061C; /* solid deep maroon per spec */
+  --card-bg: #ffffff;
+}
+
+/* Fullscreen root (positioned & centered) */
+.valentine-root{
+  width:100vw;
+  height:100vh;
+  background: var(--bg);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+}
+
+/* Hearts layer (behind card) */
+.hearts-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:5;
+}
+
+/* Heart base: create heart shape using rotated square + two circles (pseudo elements).
+   Hearts are sharp and use a solid deep maroon color (#8A061C). */
+.heart{
+  position:absolute;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  animation-name: heartFloat;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  z-index:6;
+  background-color: var(--deep);
+  /* default size; overridden by inline style on each heart */
+  width:48px;
+  height:48px;
+  border-radius:6px 6px 6px 6px;
+}
+
+/* circles to form top lobes of heart */
+.heart::before,
+.heart::after{
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--deep);
+  border-radius: 50%;
+  z-index: -1;
+}
+.heart::before{ top: -50%; left: 0; }
+.heart::after{ left: 50%; top: 0; }
+
+/* Float animation - moves hearts upwards and fades them out */
+@keyframes heartFloat{
+  0%{ transform: translateY(0) scale(.85) rotate(-45deg); opacity:0 }
+  8%{ opacity:1 }
+  60%{ transform: translateY(-45vh) scale(1.02) rotate(-35deg); opacity:0.95 }
+  100%{ transform: translateY(-110vh) scale(1.08) rotate(-25deg); opacity:0 }
+}
+
+/* Central white card */
+.valentine-card{
+  position:relative;
+  z-index:20;
+  width: min(520px, 92%);
+  padding:1.6rem 1.8rem;
+  border-radius:18px;
+  background: var(--card-bg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  text-align:center;
+}
+
+/* message + layout */
+.card-message{
+  margin:0 0 1rem 0;
+  font-size:1.35rem;
+  color:#3b2a2a;
+}
+
+/* action area: relative container so No-button can be positioned inside */
+.card-actions{ position:relative; height:120px; display:flex; align-items:center; justify-content:center; gap:1rem; }
+
+/* Buttons */
+.btn{
+  border: none;
+  padding: .7rem 1.1rem;
+  font-size:1.05rem;
+  border-radius:10px;
+  cursor:pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.btn.yes{
+  background: linear-gradient(90deg,#ff8ab8 0%, #ff5a88 60%, #b3002b 100%);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(179,0,43,0.18);
+}
+
+/* keep Yes stable, add soft pulse */
+.btn.yes{ animation: yesPulse 2000ms infinite; }
+@keyframes yesPulse{
+  0%{ box-shadow: 0 6px 20px rgba(179,0,43,0.18) }
+  50%{ box-shadow: 0 10px 36px rgba(179,0,43,0.28) }
+  100%{ box-shadow: 0 6px 20px rgba(179,0,43,0.18) }
+}
+
+/* No button static look initially; when moving it will be absolutely positioned */
+.btn.no{
+  background: #fff;
+  color: var(--deep);
+  border: 2px solid rgba(138,6,28,0.06);
+  width:110px;
+  height:48px;
+}
+
+/* slight shake feedback */
+.btn.no.shake{ animation: shake .45s ease both }
+@keyframes shake{
+  0%{ transform: translateX(0) }
+  25%{ transform: translateX(-8px) }
+  50%{ transform: translateX(6px) }
+  75%{ transform: translateX(-4px) }
+  100%{ transform: translateX(0) }
+}
+
+/* Celebration overlay (keeps hearts behind) */
+.celebration-screen{
+  z-index:30;
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+}
+
+.celebration-content{ text-align:center; pointer-events:auto; }
+
+.celebrate-gif{ width:260px; height:auto; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.12); }
+
+.celebrate-text{
+  color: #3b1a1a;
+  font-size:2rem;
+  margin-top:1rem;
+  animation: celebratePop .8s ease both;
+}
+@keyframes celebratePop{
+  0%{ opacity:0; transform: scale(.92) }
+  60%{ opacity:1; transform: scale(1.06) }
+  100%{ opacity:1; transform: scale(1) }
+}
+
+/* Responsive tweaks */
+@media (max-width:480px){
+  .card-actions{ height:160px; gap:.6rem; }
+  .btn.yes{ padding:.55rem .9rem }
+  .btn.no{ width:100px; height:44px }
+}

@@ -1,0 +1,19 @@
+/* Clean global reset and enforce fullscreen viewport (100vw x 100vh) */
+*, *::before, *::after { box-sizing: border-box }
+
+html, body, #root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* prevent any scrolling */
+}
+
+body {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f59f9f; /* fullscreen background fallback */
+}
+
+button { font-family: inherit }
